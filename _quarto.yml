@@ -1,22 +1,31 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - index.qmd
+    - experience.qmd
+    - text-analysis.qmd
+    - choropleth-maps.qmd
 
 website:
-  title: "khushiigupta46-pixel.github.io"
+  title: "Khushi Kumari"
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
+      - href: experience.qmd
+        text: Experience
+      - href: text-analysis.qmd
+        text: Text Analysis
+      - href: choropleth-maps.qmd
+        text: Choropleth Maps
 
 format:
   html:
-    theme:
-      - cosmo
-      - brand
+    theme: flatly
     css: styles.css
     toc: true
+    page-layout: full
 
 editor: visual
 

@@ -1,16 +1,142 @@
 [
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "choropleth-maps.html",
+    "href": "choropleth-maps.html",
+    "title": "What Does America Sell to the World?",
     "section": "",
-    "text": "About this site\n\n1 + 1\n\n[1] 2"
+    "text": "International trade is closely linked to regional differences in natural resource endownments such as industrial capacity, infrastructure, and access to global markets. Within United States, different states have different commodities that they export ranging from energy and agriculture to advance manufacturing and technology.\nFrom an economic perspective, these differences are important because the composition of a state’s exports can indicate its industrial specialization and potential exposure to changes in global demand, trade policies, and commodity prices.\nAs an international student from India, I am particularly interested in understanding how the U.S. trade system operates, while building on my understanding on trading policies. Using 2025 merchandise export data from the U.S. Census Bureau’s USA trade online database classified by the North American Industry Classification System(NAICS), I aim to examine the following question.\n\nHow are mechanize export values distributed geographically across U.S. states?\nWhich commodity categories dominate state-level export and do they exhibit regional pattern?\nto what extend are state-level exports concentrated within a single commodity category.\n\nTo explore these questions, I use static and interactive choropleth maps to investigate export patterns across the 48 contiguous U.S. states."
+  },
+  {
+    "objectID": "choropleth-maps.html#static-numerical-choropleth-map.",
+    "href": "choropleth-maps.html#static-numerical-choropleth-map.",
+    "title": "What Does America Sell to the World?",
+    "section": "4.1: Static Numerical Choropleth Map.",
+    "text": "4.1: Static Numerical Choropleth Map.\nI begin by examining the geographical distribution of merchandise export values to identify major exporting states.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nState\nTotal Exports ($ billions)\n\n\n\n\nTexas\n448.20\n\n\nCalifornia\n188.16\n\n\nNew York\n158.59\n\n\nLouisiana\n92.69\n\n\nIllinois\n80.20\n\n\n\n\n\n\n\nTexas stands out as the largest merchandise exporter in 2025, followed by California and other major exporting states such as New York. Most of the other states have considerably lower export values, that shows that merchandise exports are unevenly distributed across the United States."
+  },
+  {
+    "objectID": "choropleth-maps.html#interactive-numerical-choropleth-map",
+    "href": "choropleth-maps.html#interactive-numerical-choropleth-map",
+    "title": "What Does America Sell to the World?",
+    "section": "4.2: Interactive Numerical Choropleth Map",
+    "text": "4.2: Interactive Numerical Choropleth Map\nWhile the static map highlights the overall geographical distribution of exports, the interactive map allows for a state-level comparison of export values and leading commodity categories."
+  },
+  {
+    "objectID": "choropleth-maps.html#static-categorical-choropleth-map",
+    "href": "choropleth-maps.html#static-categorical-choropleth-map",
+    "title": "What Does America Sell to the World?",
+    "section": "5.1 Static Categorical Choropleth Map",
+    "text": "5.1 Static Categorical Choropleth Map\nWhile the previous section examined how much each state exports, this section focuses on what each state exports. I identify the leading export commodity in each state and explore whether states in the same region have similar export patterns.\n\n\n\n\n\n\n\n\nLeading Export Commodity\nNumber of States\n\n\n\n\nTransportation Equipment\n16\n\n\nChemicals\n12\n\n\nComputer & Electronic Products\n8\n\n\nFood & Kindred Products\n5\n\n\nOil & Gas\n2\n\n\nPetroleum & Coal Products\n2\n\n\nPrimary Metal Mfg\n2\n\n\nMachinery, Except Electrical\n1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTransportation Equipment was the leading export commodity in 16 states, followed by Chemicals in 12 states and Computer & Electronic Products in eight states.\nThe map shows some interesting regional patterns. Transportation Equipment is common across the Midwest and Southeast, while Computer & Electronic Products lead in several western states. Food & Kindred Products are more common in the central United States, and Oil & Gas is the leading export category in Texas and Louisiana.\nThese patterns shows that states specialize in different exports based on their industries, agricultural activity, and natural resources."
+  },
+  {
+    "objectID": "choropleth-maps.html#interactive-categorical-choropleth-map",
+    "href": "choropleth-maps.html#interactive-categorical-choropleth-map",
+    "title": "What Does America Sell to the World?",
+    "section": "5.2 Interactive Categorical Choropleth Map",
+    "text": "5.2 Interactive Categorical Choropleth Map"
+  },
+  {
+    "objectID": "experience.html",
+    "href": "experience.html",
+    "title": "Experience",
+    "section": "",
+    "text": "Real Estate Investment Intern\nJune 2026 – Present | Minneapolis, MN\nWorking on affordable housing development projects, financial underwriting, investment analysis, and funding documentation.\n\n\n\nFinance Intern\nDecember 2025 – May 2026 | Minneapolis, MN\nWorked on financial reporting, budgeting, cash flow forecasting, and account reconciliation.\n\n\n\nReal Estate Private Equity Intern\nSeptember 2025 – October 2025 | Remote\nGained experience in real estate financial modeling, property valuation, and investment analysis."
+  },
+  {
+    "objectID": "experience.html#professional-experience",
+    "href": "experience.html#professional-experience",
+    "title": "Experience",
+    "section": "",
+    "text": "Real Estate Investment Intern\nJune 2026 – Present | Minneapolis, MN\nWorking on affordable housing development projects, financial underwriting, investment analysis, and funding documentation.\n\n\n\nFinance Intern\nDecember 2025 – May 2026 | Minneapolis, MN\nWorked on financial reporting, budgeting, cash flow forecasting, and account reconciliation.\n\n\n\nReal Estate Private Equity Intern\nSeptember 2025 – October 2025 | Remote\nGained experience in real estate financial modeling, property valuation, and investment analysis."
+  },
+  {
+    "objectID": "experience.html#finance-programs",
+    "href": "experience.html#finance-programs",
+    "title": "Experience",
+    "section": "Finance Programs",
+    "text": "Finance Programs\n\nU.S. Bank Credit Underwriting Bridge Program\nProject Destined | Fall 2025\nExplored commercial credit underwriting, borrower cash flow, and credit risk analysis.\n\n\nInvestment Banking Prep Program\nFinanceable | Summer 2025\nWorked on valuation models, M&A, and private equity case studies."
+  },
+  {
+    "objectID": "experience.html#campus-involvement",
+    "href": "experience.html#campus-involvement",
+    "title": "Experience",
+    "section": "Campus Involvement",
+    "text": "Campus Involvement\n\nSt. Olaf College Finance Office & Finance Club\nFinance Analyst\nFebruary 2026 – May 2026\nDeveloped an interactive dashboard to explore college revenue, expenses, and departmental spending patterns.\n\n\nSt. Olaf College Finance Club\nInvestment Team Lead\nSeptember 2024 – Present\nLead investment discussions and participate in company valuation and financial analysis case studies."
+  },
+  {
+    "objectID": "experience.html#technical-skills",
+    "href": "experience.html#technical-skills",
+    "title": "Experience",
+    "section": "Technical Skills",
+    "text": "Technical Skills\nFinancial: Financial modeling, valuation, underwriting, and financial statement analysis.\nAnalytical: Excel, R, Python, SQL, Stata, and Google Looker Studio."
   },
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "khushiigupta46-pixel.github.io",
+    "title": "Khushi Kumari",
     "section": "",
-    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites.\n\n1 + 1\n\n[1] 2"
+    "text": "I am a junior at St. Olaf College pursuing a double major in Quantitative Economics and Statistics and Data Science, with an emphasis in Finance.\nI am interested in financial markets, investment analysis, and using data to better understand economic and business decisions. Through my coursework and internship experiences, I have developed an interest in financial modeling and real estate investments."
+  },
+  {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "Khushi Kumari",
+    "section": "Education",
+    "text": "Education\nSt. Olaf College | Northfield, Minnesota\n\nQuantitative Economics (Finance Emphasis)\nStatistics and Data Science\nExpected Graduation: May 2028"
+  },
+  {
+    "objectID": "index.html#areas-of-interest",
+    "href": "index.html#areas-of-interest",
+    "title": "Khushi Kumari",
+    "section": "Areas of Interest",
+    "text": "Areas of Interest\n\nFinance and Investment Analysis\nFinancial Modeling and Valuation\nReal Estate Investments\nEconomic Research\nData Analytics and Visualization"
+  },
+  {
+    "objectID": "index.html#selected-projects",
+    "href": "index.html#selected-projects",
+    "title": "Khushi Kumari",
+    "section": "Selected Projects",
+    "text": "Selected Projects\nShark Tank: Text Analysis\nAn analysis of entrepreneurial pitches and investment outcomes.\nWhat Does America Sell to the World?\nAn analysis of U.S. merchandise exports and regional export specialization using static and interactive maps."
+  },
+  {
+    "objectID": "index.html#beyond-academics",
+    "href": "index.html#beyond-academics",
+    "title": "Khushi Kumari",
+    "section": "Beyond Academics",
+    "text": "Beyond Academics\nOutside of academics, I enjoy meeting new people, exploring new places, and learning about different cultures."
+  },
+  {
+    "objectID": "text-analysis.html",
+    "href": "text-analysis.html",
+    "title": "How Language Differs Between Deal and No-Deal Pitches on Shark Tank",
+    "section": "",
+    "text": "Shark Tank is a television show where entrepreneurs pitch their businesses to investors in hopes of securing a deal. However, not every pitch receives an investment, raising an interesting question about whether the language used to describe these businesses differs by deal outcome.\nFor this project, I analyze a dataset of Shark Tank pitches obtained from GitHub. The dataset contains 495 written pitch descriptions, including 251 pitches that received a deal and 244 that did not. Before the analysis, I checked for missing values, duplicate rows, and consistency in deal outcomes. There were no missing values or duplicate rows, and deal outcomes were consistently recorded as TRUE or FALSE.\nMy research question is: How does the language used in Shark Tank pitch descriptions differ between pitches that received a deal and those that did not?\nTo answer this question, I compare description lengths, common words, financial, innovation, and customer-related language, and positive and negative sentiment using string functions, regular expressions, word-frequency analysis, and Bing sentiment analysis.\nSince the dataset contains written descriptions rather than full transcripts, the findings reflect how businesses were described, not necessarily the exact words entrepreneurs used during their presentations.\n\n\nAre deal pitch descriptions different in length?\n\n\n\n\n\n\n\n\nDeal Outcome\nAverage Words\nMedian Words\n\n\n\n\nFALSE\n31.7\n19\n\n\nTRUE\n41.4\n25\n\n\n\n\n\n\n\nI used str_count() with the regular expression \\\\S+ to count the number of words in each pitch description. Pitches that received a deal had longer descriptions on average, with 41.4 words compared with 31.7 words for no-deal pitches. The median was also higher for deal pitches (25 words) than no-deal pitches (19 words). This suggests that businesses receiving deals tended to have longer written descriptions. This raises another question: Are longer descriptions also associated with higher deal rates?\n\n\nAre longer descriptions more likely to receive a deal?\n\n\n\n\n\n\n\n\nLong Pitch\nTotal Pitches\nDeal Rate (%)\n\n\n\n\nFALSE\n300\n44.00000\n\n\nTRUE\n195\n61.02564\n\n\n\n\n\n\n\nTo explore this further, I used str_detect() with the regular expression ^\\\\s*\\\\S+(?:\\\\s+\\\\S+){29,}, to identify descriptions containing at least 30 words. I used 30 words as an exploratory cutoff to divide descriptions into short (under 30 words) and long (30 or more words) groups. Among the 300 shorter descriptions, 44% received a deal, compared with 61% of the 195 longer descriptions. This 17 percentage-point difference suggests that longer descriptions are associated with higher deal rates, although this does not mean that longer descriptions cause a deal.\n\n\n\n\n\n\n\n\n\nThe violin plot shows that both deal and no-deal pitches are mostly concentrated at shorter description lengths. However, deal pitches have a wider spread, with more descriptions extending to higher word counts. Both groups also contain unusually long descriptions, especially the deal group. Overall, the graph supports the earlier finding that deal pitches tend to have longer written descriptions, although there is considerable overlap between the two groups.\n\n\n\n\nWhat words are most common in deal pitches compared with no-deal pitches?\n\n\n\n\n\n\n\n\n\nI used str_to_lower() to standardize the text and word-frequency analysis to identify common words after removing stop words and the terms “product” and “products.”\nBoth groups shared words such as “company,” “makes,” and “designed.” However, deal pitches frequently included “free,” “natural,” and “easy,” while no-deal pitches included “system,” “bottle,” and “device.” The most frequent word was “makes” for deal pitches and “company” for no-deal pitches.\nOverall, the groups shared similar vocabulary, but longer deal descriptions may influence raw word counts. This raises the question of whether the groups emphasize different business themes, such as financial performance, innovation, or customer needs.\n\n\n\nDo deal and no-deal pitches emphasize different themes, such as financial, innovation, and customer/problem language?\nThe previous analysis showed that deal and no-deal pitches share many common words. However, I wanted to explore whether the descriptions emphasize different business ideas. I used regular expressions with (\\\\b) word boundaries to identify whole words related to three themes: financial performance, innovation, and customer needs. I then used str_count() to count how often these terms appeared. Since deal descriptions are longer on average, I compared the number of mentions per 100 words rather than using raw counts. This allows for a fairer comparison between the two groups.\n\n\n\n\n\n\n\n\nDeal Outcome\nFinancial\nInnovation\nCustomer/Problem\n\n\n\n\nFALSE\n0.142358\n0.2200078\n0.2847159\n\n\nTRUE\n0.125012\n0.2307914\n0.2211751\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAfter accounting for description length, the results show some differences between deal and no-deal pitches. No-deal pitches had more customer/problem mentions per 100 words (0.285 versus 0.221) and slightly more financial mentions (0.142 versus 0.125). In contrast, deal pitches had slightly more innovation mentions (0.231 versus 0.220). This suggests that no-deal descriptions contained more language related to customer needs and financial performance, while innovation-related language appeared at similar rates in both groups. After accounting for description length, innovation-related words appeared at similar rates in deal and no-deal descriptions. This suggests that part of the original difference reflected longer deal descriptions rather than a strong difference in innovation language. Overall, the rates of these selected words were low, so the findings should be interpreted with caution. These patterns describe associations in written descriptions, not what caused investors to make deals.\n\n\n\nDoes sentiment differ between pitches that received a deal and those that did not?\nThe previous analysis showed that innovation-related language appeared at similar rates in deal and no-deal descriptions after accounting for description length. However, this does not tell us whether the overall tone differs. To explore this, I used Bing sentiment analysis with get_sentiments(\"bing\") which classifies individual words as positive or negative. I then compared the proportion of positive and negative sentiment words between the two groups.\n\n\n\n\n\n\n\n\nDeal Outcome\nSentiment\nWord Count\nPercentage\n\n\n\n\nFALSE\nnegative\n133\n27.7\n\n\nFALSE\npositive\n347\n72.3\n\n\nTRUE\nnegative\n170\n23.3\n\n\nTRUE\npositive\n560\n76.7\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe sentiment analysis shows that both deal and no-deal pitch descriptions contain more positive than negative sentiment words. Among words classified by the Bing lexicon, about 76% were positive in deal pitches, compared with 72% in no-deal pitches. Negative sentiment words accounted for approximately 24% of sentiment words in deal pitches and 28% in no-deal pitches. Although deal pitches had a slightly higher percentage of positive words, the difference was only about four percentage points. This suggests that sentiment does not clearly separate the two groups. Also, since the Bing lexicon classifies individual words without considering their context, these results may not fully capture the tone of each description.\n\n\n\n\n\n\n\n\n\nTo understand which words contributed to these sentiment patterns, I examined the most frequent positive and negative words. Darker blue shades represent words that appeared more frequently, while lighter shades represent words that appeared less frequently. Positive words such as “like,” “free,” and “easy” appeared frequently in deal descriptions. However, the heatmap also revealed a limitation of the Bing lexicon. Words such as “shark” and “tank” receive negative labels even though they can describe the television show or products rather than negative feelings. This suggests that some of the negative sentiment counts may reflect word meanings rather than the actual tone of the descriptions. Since the heatmap uses raw word counts, differences may also partly reflect longer descriptions in the deal group. Therefore, the overall sentiment results should be interpreted with caution."
+  },
+  {
+    "objectID": "text-analysis.html#pitch-description-length",
+    "href": "text-analysis.html#pitch-description-length",
+    "title": "How Language Differs Between Deal and No-Deal Pitches on Shark Tank",
+    "section": "",
+    "text": "Are deal pitch descriptions different in length?\n\n\n\n\n\n\n\n\nDeal Outcome\nAverage Words\nMedian Words\n\n\n\n\nFALSE\n31.7\n19\n\n\nTRUE\n41.4\n25\n\n\n\n\n\n\n\nI used str_count() with the regular expression \\\\S+ to count the number of words in each pitch description. Pitches that received a deal had longer descriptions on average, with 41.4 words compared with 31.7 words for no-deal pitches. The median was also higher for deal pitches (25 words) than no-deal pitches (19 words). This suggests that businesses receiving deals tended to have longer written descriptions. This raises another question: Are longer descriptions also associated with higher deal rates?\n\n\nAre longer descriptions more likely to receive a deal?\n\n\n\n\n\n\n\n\nLong Pitch\nTotal Pitches\nDeal Rate (%)\n\n\n\n\nFALSE\n300\n44.00000\n\n\nTRUE\n195\n61.02564\n\n\n\n\n\n\n\nTo explore this further, I used str_detect() with the regular expression ^\\\\s*\\\\S+(?:\\\\s+\\\\S+){29,}, to identify descriptions containing at least 30 words. I used 30 words as an exploratory cutoff to divide descriptions into short (under 30 words) and long (30 or more words) groups. Among the 300 shorter descriptions, 44% received a deal, compared with 61% of the 195 longer descriptions. This 17 percentage-point difference suggests that longer descriptions are associated with higher deal rates, although this does not mean that longer descriptions cause a deal.\n\n\n\n\n\n\n\n\n\nThe violin plot shows that both deal and no-deal pitches are mostly concentrated at shorter description lengths. However, deal pitches have a wider spread, with more descriptions extending to higher word counts. Both groups also contain unusually long descriptions, especially the deal group. Overall, the graph supports the earlier finding that deal pitches tend to have longer written descriptions, although there is considerable overlap between the two groups."
+  },
+  {
+    "objectID": "text-analysis.html#word-frequency-analysis",
+    "href": "text-analysis.html#word-frequency-analysis",
+    "title": "How Language Differs Between Deal and No-Deal Pitches on Shark Tank",
+    "section": "",
+    "text": "What words are most common in deal pitches compared with no-deal pitches?\n\n\n\n\n\n\n\n\n\nI used str_to_lower() to standardize the text and word-frequency analysis to identify common words after removing stop words and the terms “product” and “products.”\nBoth groups shared words such as “company,” “makes,” and “designed.” However, deal pitches frequently included “free,” “natural,” and “easy,” while no-deal pitches included “system,” “bottle,” and “device.” The most frequent word was “makes” for deal pitches and “company” for no-deal pitches.\nOverall, the groups shared similar vocabulary, but longer deal descriptions may influence raw word counts. This raises the question of whether the groups emphasize different business themes, such as financial performance, innovation, or customer needs."
+  },
+  {
+    "objectID": "text-analysis.html#business-theme-analysis",
+    "href": "text-analysis.html#business-theme-analysis",
+    "title": "How Language Differs Between Deal and No-Deal Pitches on Shark Tank",
+    "section": "",
+    "text": "Do deal and no-deal pitches emphasize different themes, such as financial, innovation, and customer/problem language?\nThe previous analysis showed that deal and no-deal pitches share many common words. However, I wanted to explore whether the descriptions emphasize different business ideas. I used regular expressions with (\\\\b) word boundaries to identify whole words related to three themes: financial performance, innovation, and customer needs. I then used str_count() to count how often these terms appeared. Since deal descriptions are longer on average, I compared the number of mentions per 100 words rather than using raw counts. This allows for a fairer comparison between the two groups.\n\n\n\n\n\n\n\n\nDeal Outcome\nFinancial\nInnovation\nCustomer/Problem\n\n\n\n\nFALSE\n0.142358\n0.2200078\n0.2847159\n\n\nTRUE\n0.125012\n0.2307914\n0.2211751\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAfter accounting for description length, the results show some differences between deal and no-deal pitches. No-deal pitches had more customer/problem mentions per 100 words (0.285 versus 0.221) and slightly more financial mentions (0.142 versus 0.125). In contrast, deal pitches had slightly more innovation mentions (0.231 versus 0.220). This suggests that no-deal descriptions contained more language related to customer needs and financial performance, while innovation-related language appeared at similar rates in both groups. After accounting for description length, innovation-related words appeared at similar rates in deal and no-deal descriptions. This suggests that part of the original difference reflected longer deal descriptions rather than a strong difference in innovation language. Overall, the rates of these selected words were low, so the findings should be interpreted with caution. These patterns describe associations in written descriptions, not what caused investors to make deals."
+  },
+  {
+    "objectID": "text-analysis.html#sentiment-analysis",
+    "href": "text-analysis.html#sentiment-analysis",
+    "title": "How Language Differs Between Deal and No-Deal Pitches on Shark Tank",
+    "section": "",
+    "text": "Does sentiment differ between pitches that received a deal and those that did not?\nThe previous analysis showed that innovation-related language appeared at similar rates in deal and no-deal descriptions after accounting for description length. However, this does not tell us whether the overall tone differs. To explore this, I used Bing sentiment analysis with get_sentiments(\"bing\") which classifies individual words as positive or negative. I then compared the proportion of positive and negative sentiment words between the two groups.\n\n\n\n\n\n\n\n\nDeal Outcome\nSentiment\nWord Count\nPercentage\n\n\n\n\nFALSE\nnegative\n133\n27.7\n\n\nFALSE\npositive\n347\n72.3\n\n\nTRUE\nnegative\n170\n23.3\n\n\nTRUE\npositive\n560\n76.7\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe sentiment analysis shows that both deal and no-deal pitch descriptions contain more positive than negative sentiment words. Among words classified by the Bing lexicon, about 76% were positive in deal pitches, compared with 72% in no-deal pitches. Negative sentiment words accounted for approximately 24% of sentiment words in deal pitches and 28% in no-deal pitches. Although deal pitches had a slightly higher percentage of positive words, the difference was only about four percentage points. This suggests that sentiment does not clearly separate the two groups. Also, since the Bing lexicon classifies individual words without considering their context, these results may not fully capture the tone of each description.\n\n\n\n\n\n\n\n\n\nTo understand which words contributed to these sentiment patterns, I examined the most frequent positive and negative words. Darker blue shades represent words that appeared more frequently, while lighter shades represent words that appeared less frequently. Positive words such as “like,” “free,” and “easy” appeared frequently in deal descriptions. However, the heatmap also revealed a limitation of the Bing lexicon. Words such as “shark” and “tank” receive negative labels even though they can describe the television show or products rather than negative feelings. This suggests that some of the negative sentiment counts may reflect word meanings rather than the actual tone of the descriptions. Since the heatmap uses raw word counts, differences may also partly reflect longer descriptions in the deal group. Therefore, the overall sentiment results should be interpreted with caution."
   }
 ]
