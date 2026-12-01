@@ -131,7 +131,11 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#description-length-and-deal-rate" id="toc-description-length-and-deal-rate" class="nav-link" data-scroll-target="#description-length-and-deal-rate">Description Length and Deal Rate</a></li>
   </ul></li>
-  <li><a href="#word-frequency-analysis" id="toc-word-frequency-analysis" class="nav-link" data-scroll-target="#word-frequency-analysis">Word Frequency Analysis</a></li>
+  <li><a href="#word-frequency-analysis" id="toc-word-frequency-analysis" class="nav-link" data-scroll-target="#word-frequency-analysis">Word Frequency Analysis</a>
+  <ul class="collapse">
+  <li><a href="#tf-idf-analysis" id="toc-tf-idf-analysis" class="nav-link" data-scroll-target="#tf-idf-analysis">TF-IDF Analysis</a></li>
+  <li><a href="#bigram-analysis" id="toc-bigram-analysis" class="nav-link" data-scroll-target="#bigram-analysis">Bigram Analysis</a></li>
+  </ul></li>
   <li><a href="#business-theme-analysis" id="toc-business-theme-analysis" class="nav-link" data-scroll-target="#business-theme-analysis">Business Theme Analysis</a></li>
   <li><a href="#sentiment-analysis" id="toc-sentiment-analysis" class="nav-link" data-scroll-target="#sentiment-analysis">Sentiment Analysis</a></li>
   </ul></li>
@@ -173,30 +177,30 @@ ul.task-list li input[type="checkbox"] {
 <p>Shark Tank is a television show where entrepreneurs pitch their businesses to investors in hopes of securing a deal. However, not every pitch receives an investment, raising an interesting question about whether the language used to describe these businesses differs by deal outcome.</p>
 <p>For this project, I analyze a <a href="https://github.com/shoaib555/Pitch-Analysis-of-Shark-Tank-contestants/blob/main/Dataset.csv">dataset of Shark Tank pitches</a> obtained from GitHub. The dataset contains 495 written pitch descriptions, including 251 pitches that received a deal and 244 that did not. Before the analysis, I checked for missing values, duplicate rows, and consistency in deal outcomes. There were no missing values or duplicate rows, and deal outcomes were consistently recorded as TRUE or FALSE.</p>
 <p>My research question is: How does the language used in Shark Tank pitch descriptions differ between pitches that received a deal and those that did not?</p>
-<p>To answer this question, I compare description lengths, common words, financial, innovation, and customer-related language, and positive and negative sentiment using string functions, regular expressions, word-frequency analysis, and Bing sentiment analysis.</p>
+<p>To answer this question, I compare description lengths, common and distinctive words, two-word phrases, business-related language, and sentiment using string functions, regular expressions, word-frequency analysis, TF-IDF, bigram analysis, and Bing sentiment analysis.</p>
 <p>Since the dataset contains written descriptions rather than full transcripts, the findings reflect how businesses were described, not necessarily the exact words entrepreneurs used during their presentations.</p>
 <section id="pitch-description-length" class="level2">
 <h2 class="anchored" data-anchor-id="pitch-description-length">Pitch Description Length</h2>
 <p>Are deal pitch descriptions different in length?</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="nedoafsrqz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#nedoafsrqz table {
+<div id="ytmaexsibb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ytmaexsibb table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#nedoafsrqz thead, #nedoafsrqz tbody, #nedoafsrqz tfoot, #nedoafsrqz tr, #nedoafsrqz td, #nedoafsrqz th {
+#ytmaexsibb thead, #ytmaexsibb tbody, #ytmaexsibb tfoot, #ytmaexsibb tr, #ytmaexsibb td, #ytmaexsibb th {
   border-style: none;
 }
 
-#nedoafsrqz p {
+#ytmaexsibb p {
   margin: 0;
   padding: 0;
 }
 
-#nedoafsrqz .gt_table {
+#ytmaexsibb .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -222,12 +226,12 @@ ul.task-list li input[type="checkbox"] {
   border-left-color: #D3D3D3;
 }
 
-#nedoafsrqz .gt_caption {
+#ytmaexsibb .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#nedoafsrqz .gt_title {
+#ytmaexsibb .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -239,7 +243,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-width: 0;
 }
 
-#nedoafsrqz .gt_subtitle {
+#ytmaexsibb .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -251,7 +255,7 @@ ul.task-list li input[type="checkbox"] {
   border-top-width: 0;
 }
 
-#nedoafsrqz .gt_heading {
+#ytmaexsibb .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -263,13 +267,13 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#nedoafsrqz .gt_bottom_border {
+#ytmaexsibb .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#nedoafsrqz .gt_col_headings {
+#ytmaexsibb .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -284,7 +288,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#nedoafsrqz .gt_col_heading {
+#ytmaexsibb .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -304,7 +308,7 @@ ul.task-list li input[type="checkbox"] {
   overflow-x: hidden;
 }
 
-#nedoafsrqz .gt_column_spanner_outer {
+#ytmaexsibb .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -316,15 +320,15 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 4px;
 }
 
-#nedoafsrqz .gt_column_spanner_outer:first-child {
+#ytmaexsibb .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#nedoafsrqz .gt_column_spanner_outer:last-child {
+#ytmaexsibb .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#nedoafsrqz .gt_column_spanner {
+#ytmaexsibb .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -336,11 +340,11 @@ ul.task-list li input[type="checkbox"] {
   width: 100%;
 }
 
-#nedoafsrqz .gt_spanner_row {
+#ytmaexsibb .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#nedoafsrqz .gt_group_heading {
+#ytmaexsibb .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -366,7 +370,7 @@ ul.task-list li input[type="checkbox"] {
   text-align: left;
 }
 
-#nedoafsrqz .gt_empty_group_heading {
+#ytmaexsibb .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -381,15 +385,15 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 
-#nedoafsrqz .gt_from_md > :first-child {
+#ytmaexsibb .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#nedoafsrqz .gt_from_md > :last-child {
+#ytmaexsibb .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#nedoafsrqz .gt_row {
+#ytmaexsibb .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -408,7 +412,7 @@ ul.task-list li input[type="checkbox"] {
   overflow-x: hidden;
 }
 
-#nedoafsrqz .gt_stub {
+#ytmaexsibb .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -421,7 +425,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#nedoafsrqz .gt_stub_row_group {
+#ytmaexsibb .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -435,15 +439,15 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: top;
 }
 
-#nedoafsrqz .gt_row_group_first td {
+#ytmaexsibb .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#nedoafsrqz .gt_row_group_first th {
+#ytmaexsibb .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#nedoafsrqz .gt_summary_row {
+#ytmaexsibb .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -453,16 +457,16 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#nedoafsrqz .gt_first_summary_row {
+#ytmaexsibb .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#nedoafsrqz .gt_first_summary_row.thick {
+#ytmaexsibb .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#nedoafsrqz .gt_last_summary_row {
+#ytmaexsibb .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -472,7 +476,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#nedoafsrqz .gt_grand_summary_row {
+#ytmaexsibb .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -482,7 +486,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#nedoafsrqz .gt_first_grand_summary_row {
+#ytmaexsibb .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -492,7 +496,7 @@ ul.task-list li input[type="checkbox"] {
   border-top-color: #D3D3D3;
 }
 
-#nedoafsrqz .gt_last_grand_summary_row_top {
+#ytmaexsibb .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -502,11 +506,11 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#nedoafsrqz .gt_striped {
+#ytmaexsibb .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#nedoafsrqz .gt_table_body {
+#ytmaexsibb .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -515,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#nedoafsrqz .gt_footnotes {
+#ytmaexsibb .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -529,7 +533,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#nedoafsrqz .gt_footnote {
+#ytmaexsibb .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -538,7 +542,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#nedoafsrqz .gt_sourcenotes {
+#ytmaexsibb .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -552,7 +556,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#nedoafsrqz .gt_sourcenote {
+#ytmaexsibb .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -560,72 +564,72 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#nedoafsrqz .gt_left {
+#ytmaexsibb .gt_left {
   text-align: left;
 }
 
-#nedoafsrqz .gt_center {
+#ytmaexsibb .gt_center {
   text-align: center;
 }
 
-#nedoafsrqz .gt_right {
+#ytmaexsibb .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#nedoafsrqz .gt_font_normal {
+#ytmaexsibb .gt_font_normal {
   font-weight: normal;
 }
 
-#nedoafsrqz .gt_font_bold {
+#ytmaexsibb .gt_font_bold {
   font-weight: bold;
 }
 
-#nedoafsrqz .gt_font_italic {
+#ytmaexsibb .gt_font_italic {
   font-style: italic;
 }
 
-#nedoafsrqz .gt_super {
+#ytmaexsibb .gt_super {
   font-size: 65%;
 }
 
-#nedoafsrqz .gt_footnote_marks {
+#ytmaexsibb .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#nedoafsrqz .gt_asterisk {
+#ytmaexsibb .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#nedoafsrqz .gt_indent_1 {
+#ytmaexsibb .gt_indent_1 {
   text-indent: 5px;
 }
 
-#nedoafsrqz .gt_indent_2 {
+#ytmaexsibb .gt_indent_2 {
   text-indent: 10px;
 }
 
-#nedoafsrqz .gt_indent_3 {
+#ytmaexsibb .gt_indent_3 {
   text-indent: 15px;
 }
 
-#nedoafsrqz .gt_indent_4 {
+#ytmaexsibb .gt_indent_4 {
   text-indent: 20px;
 }
 
-#nedoafsrqz .gt_indent_5 {
+#ytmaexsibb .gt_indent_5 {
   text-indent: 25px;
 }
 
-#nedoafsrqz .katex-display {
+#ytmaexsibb .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#nedoafsrqz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ytmaexsibb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -633,19 +637,19 @@ ul.task-list li input[type="checkbox"] {
 <table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
 <tr class="gt_col_headings header">
-<th id="deal" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Deal Outcome</th>
+<th id="deal" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Deal Outcome</th>
 <th id="average_words" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Average Words</th>
 <th id="median_words" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Median Words</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_center" headers="deal">FALSE</td>
+<td class="gt_row gt_left" headers="deal">No Deal</td>
 <td class="gt_row gt_right" headers="average_words">31.7</td>
 <td class="gt_row gt_right" headers="median_words">19</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_center" headers="deal">TRUE</td>
+<td class="gt_row gt_left" headers="deal">Deal</td>
 <td class="gt_row gt_right" headers="average_words">41.4</td>
 <td class="gt_row gt_right" headers="median_words">25</td>
 </tr>
@@ -661,23 +665,23 @@ ul.task-list li input[type="checkbox"] {
 <p>Are longer descriptions more likely to receive a deal?</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="ygjkhurnpe" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ygjkhurnpe table {
+<div id="kedygapimh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#kedygapimh table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ygjkhurnpe thead, #ygjkhurnpe tbody, #ygjkhurnpe tfoot, #ygjkhurnpe tr, #ygjkhurnpe td, #ygjkhurnpe th {
+#kedygapimh thead, #kedygapimh tbody, #kedygapimh tfoot, #kedygapimh tr, #kedygapimh td, #kedygapimh th {
   border-style: none;
 }
 
-#ygjkhurnpe p {
+#kedygapimh p {
   margin: 0;
   padding: 0;
 }
 
-#ygjkhurnpe .gt_table {
+#kedygapimh .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -703,12 +707,12 @@ ul.task-list li input[type="checkbox"] {
   border-left-color: #D3D3D3;
 }
 
-#ygjkhurnpe .gt_caption {
+#kedygapimh .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ygjkhurnpe .gt_title {
+#kedygapimh .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -720,7 +724,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-width: 0;
 }
 
-#ygjkhurnpe .gt_subtitle {
+#kedygapimh .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -732,7 +736,7 @@ ul.task-list li input[type="checkbox"] {
   border-top-width: 0;
 }
 
-#ygjkhurnpe .gt_heading {
+#kedygapimh .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -744,13 +748,13 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#ygjkhurnpe .gt_bottom_border {
+#kedygapimh .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ygjkhurnpe .gt_col_headings {
+#kedygapimh .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -765,7 +769,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#ygjkhurnpe .gt_col_heading {
+#kedygapimh .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -785,7 +789,7 @@ ul.task-list li input[type="checkbox"] {
   overflow-x: hidden;
 }
 
-#ygjkhurnpe .gt_column_spanner_outer {
+#kedygapimh .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -797,15 +801,15 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 4px;
 }
 
-#ygjkhurnpe .gt_column_spanner_outer:first-child {
+#kedygapimh .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ygjkhurnpe .gt_column_spanner_outer:last-child {
+#kedygapimh .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ygjkhurnpe .gt_column_spanner {
+#kedygapimh .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -817,11 +821,11 @@ ul.task-list li input[type="checkbox"] {
   width: 100%;
 }
 
-#ygjkhurnpe .gt_spanner_row {
+#kedygapimh .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ygjkhurnpe .gt_group_heading {
+#kedygapimh .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -847,7 +851,7 @@ ul.task-list li input[type="checkbox"] {
   text-align: left;
 }
 
-#ygjkhurnpe .gt_empty_group_heading {
+#kedygapimh .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -862,15 +866,15 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 
-#ygjkhurnpe .gt_from_md > :first-child {
+#kedygapimh .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ygjkhurnpe .gt_from_md > :last-child {
+#kedygapimh .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ygjkhurnpe .gt_row {
+#kedygapimh .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -889,7 +893,7 @@ ul.task-list li input[type="checkbox"] {
   overflow-x: hidden;
 }
 
-#ygjkhurnpe .gt_stub {
+#kedygapimh .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -902,7 +906,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#ygjkhurnpe .gt_stub_row_group {
+#kedygapimh .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -916,15 +920,15 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: top;
 }
 
-#ygjkhurnpe .gt_row_group_first td {
+#kedygapimh .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ygjkhurnpe .gt_row_group_first th {
+#kedygapimh .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ygjkhurnpe .gt_summary_row {
+#kedygapimh .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -934,16 +938,16 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#ygjkhurnpe .gt_first_summary_row {
+#kedygapimh .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ygjkhurnpe .gt_first_summary_row.thick {
+#kedygapimh .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ygjkhurnpe .gt_last_summary_row {
+#kedygapimh .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -953,7 +957,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#ygjkhurnpe .gt_grand_summary_row {
+#kedygapimh .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -963,7 +967,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#ygjkhurnpe .gt_first_grand_summary_row {
+#kedygapimh .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -973,7 +977,7 @@ ul.task-list li input[type="checkbox"] {
   border-top-color: #D3D3D3;
 }
 
-#ygjkhurnpe .gt_last_grand_summary_row_top {
+#kedygapimh .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -983,11 +987,11 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#ygjkhurnpe .gt_striped {
+#kedygapimh .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ygjkhurnpe .gt_table_body {
+#kedygapimh .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -996,7 +1000,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#ygjkhurnpe .gt_footnotes {
+#kedygapimh .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1010,7 +1014,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#ygjkhurnpe .gt_footnote {
+#kedygapimh .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1019,7 +1023,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#ygjkhurnpe .gt_sourcenotes {
+#kedygapimh .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1033,7 +1037,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#ygjkhurnpe .gt_sourcenote {
+#kedygapimh .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1041,72 +1045,72 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#ygjkhurnpe .gt_left {
+#kedygapimh .gt_left {
   text-align: left;
 }
 
-#ygjkhurnpe .gt_center {
+#kedygapimh .gt_center {
   text-align: center;
 }
 
-#ygjkhurnpe .gt_right {
+#kedygapimh .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ygjkhurnpe .gt_font_normal {
+#kedygapimh .gt_font_normal {
   font-weight: normal;
 }
 
-#ygjkhurnpe .gt_font_bold {
+#kedygapimh .gt_font_bold {
   font-weight: bold;
 }
 
-#ygjkhurnpe .gt_font_italic {
+#kedygapimh .gt_font_italic {
   font-style: italic;
 }
 
-#ygjkhurnpe .gt_super {
+#kedygapimh .gt_super {
   font-size: 65%;
 }
 
-#ygjkhurnpe .gt_footnote_marks {
+#kedygapimh .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ygjkhurnpe .gt_asterisk {
+#kedygapimh .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ygjkhurnpe .gt_indent_1 {
+#kedygapimh .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ygjkhurnpe .gt_indent_2 {
+#kedygapimh .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ygjkhurnpe .gt_indent_3 {
+#kedygapimh .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ygjkhurnpe .gt_indent_4 {
+#kedygapimh .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ygjkhurnpe .gt_indent_5 {
+#kedygapimh .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ygjkhurnpe .katex-display {
+#kedygapimh .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ygjkhurnpe div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#kedygapimh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1114,21 +1118,21 @@ ul.task-list li input[type="checkbox"] {
 <table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
 <tr class="gt_col_headings header">
-<th id="long_pitch" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Long Pitch</th>
+<th id="long_pitch" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Description Length</th>
 <th id="total_pitches" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Total Pitches</th>
 <th id="deal_rate" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Deal Rate (%)</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_center" headers="long_pitch">FALSE</td>
+<td class="gt_row gt_left" headers="long_pitch">Short (under 30 words)</td>
 <td class="gt_row gt_right" headers="total_pitches">300</td>
-<td class="gt_row gt_right" headers="deal_rate">44.00000</td>
+<td class="gt_row gt_right" headers="deal_rate">44.0</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_center" headers="long_pitch">TRUE</td>
+<td class="gt_row gt_left" headers="long_pitch">Long (30+ words)</td>
 <td class="gt_row gt_right" headers="total_pitches">195</td>
-<td class="gt_row gt_right" headers="deal_rate">61.02564</td>
+<td class="gt_row gt_right" headers="deal_rate">61.0</td>
 </tr>
 </tbody>
 </table>
@@ -1163,7 +1167,40 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p>I used <strong><code>str_to_lower()</code></strong> to standardize the text and <strong>word-frequency analysis</strong> to identify common words after removing stop words and the terms “product” and “products.”</p>
 <p>Both groups shared words such as “company,” “makes,” and “designed.” However, deal pitches frequently included “free,” “natural,” and “easy,” while no-deal pitches included “system,” “bottle,” and “device.” The most frequent word was “makes” for deal pitches and “company” for no-deal pitches.</p>
-<p>Overall, the groups shared similar vocabulary, but longer deal descriptions may influence raw word counts. This raises the question of whether the groups emphasize different business themes, such as financial performance, innovation, or customer needs.</p>
+<p>Overall, the groups shared similar vocabulary, but longer deal descriptions may influence raw word counts. To explore which words are more distinctive to each group, I next use TF-IDF analysis.</p>
+<section id="tf-idf-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="tf-idf-analysis">TF-IDF Analysis</h3>
+<p>Which words are more distinctive to deal and no-deal descriptions?</p>
+<p>While word frequency analysis identifies commonly used words, TF-IDF (Term Frequency-Inverse Document Frequency) helps identify words that are more distinctive to a particular document or group. In this analysis, I treat deal and no-deal descriptions as two groups to identify words that appear exclusively in each group.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="text-analysis_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" alt="Two horizontal bar charts showing the ten highest-scoring TF-IDF words for deal and no-deal descriptions. Traditional, pan, and liquid are the leading words for no-deal descriptions, while butter, cleaning, and toilet lead deal descriptions. Many distinctive words relate to specific products." width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The TF-IDF analysis shows that words such as “traditional,” “pan,” and “liquid” were more distinctive to no-deal descriptions, while “butter,” “cleaning,” and “toilet” were more distinctive to deal descriptions.</p>
+<p>Interestingly, many of these words describe specific products rather than financial performance or business strategies. This suggests that differences in vocabulary may reflect the types of products being described rather than factors that influence investment decisions.</p>
+<p>Since this analysis compares only two groups, words appearing in both groups receive a TF-IDF score of zero. Therefore, the results highlight distinctive vocabulary but may not capture all meaningful differences between the groups.</p>
+</section>
+<section id="bigram-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="bigram-analysis">Bigram Analysis</h3>
+<p>Previous analyses examined individual words, bigram analysis allows me to examine pairs of consecutive words. This provides additional context and helps identify common phrases used in deal and no-deal descriptions.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="text-analysis_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" alt="Two horizontal bar charts showing the ten most frequent bigrams in deal and no-deal descriptions. Ice cream leads the no-deal group with six occurrences, while shark tank, nut butters, and flagship product lead the deal group with five occurrences each. Many phrases relate to specific products or brand names." width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The bigram analysis shows that phrases such as “ice cream,” “glycemic index,” and “eco friendly” were common in no-deal descriptions, while “nut butters,” “flagship product,” and “patent pending” appeared frequently in deal descriptions.</p>
+<p>Similar to the TF-IDF results, many of these phrases relate to specific products or brand names. Although phrases such as “patent pending” may reflect innovation-related language, the relatively low occurrence counts make it difficult to establish significant differences between the two groups.</p>
+<p>Since deal descriptions are longer on average, differences in raw bigram counts may partly reflect differences in description length. The relatively low frequency of these phrases also limits the conclusions that can be drawn.</p>
+</section>
 </section>
 <section id="business-theme-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="business-theme-analysis">Business Theme Analysis</h2>
@@ -1171,23 +1208,23 @@ ul.task-list li input[type="checkbox"] {
 <p>The previous analysis showed that deal and no-deal pitches share many common words. However, I wanted to explore whether the descriptions emphasize different business ideas. I used <strong><code>regular expressions with (\\b)</code></strong> word boundaries to identify whole words related to three themes: financial performance, innovation, and customer needs. I then used <strong><code>str_count()</code></strong> to count how often these terms appeared. Since deal descriptions are longer on average, I compared the number of mentions per 100 words rather than using raw counts. This allows for a fairer comparison between the two groups.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="iospaqzgrl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#iospaqzgrl table {
+<div id="bubdoqtrve" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#bubdoqtrve table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#iospaqzgrl thead, #iospaqzgrl tbody, #iospaqzgrl tfoot, #iospaqzgrl tr, #iospaqzgrl td, #iospaqzgrl th {
+#bubdoqtrve thead, #bubdoqtrve tbody, #bubdoqtrve tfoot, #bubdoqtrve tr, #bubdoqtrve td, #bubdoqtrve th {
   border-style: none;
 }
 
-#iospaqzgrl p {
+#bubdoqtrve p {
   margin: 0;
   padding: 0;
 }
 
-#iospaqzgrl .gt_table {
+#bubdoqtrve .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1213,12 +1250,12 @@ ul.task-list li input[type="checkbox"] {
   border-left-color: #D3D3D3;
 }
 
-#iospaqzgrl .gt_caption {
+#bubdoqtrve .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#iospaqzgrl .gt_title {
+#bubdoqtrve .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1230,7 +1267,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-width: 0;
 }
 
-#iospaqzgrl .gt_subtitle {
+#bubdoqtrve .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1242,7 +1279,7 @@ ul.task-list li input[type="checkbox"] {
   border-top-width: 0;
 }
 
-#iospaqzgrl .gt_heading {
+#bubdoqtrve .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1254,13 +1291,13 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#iospaqzgrl .gt_bottom_border {
+#bubdoqtrve .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#iospaqzgrl .gt_col_headings {
+#bubdoqtrve .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1275,7 +1312,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#iospaqzgrl .gt_col_heading {
+#bubdoqtrve .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1295,7 +1332,7 @@ ul.task-list li input[type="checkbox"] {
   overflow-x: hidden;
 }
 
-#iospaqzgrl .gt_column_spanner_outer {
+#bubdoqtrve .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1307,15 +1344,15 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 4px;
 }
 
-#iospaqzgrl .gt_column_spanner_outer:first-child {
+#bubdoqtrve .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#iospaqzgrl .gt_column_spanner_outer:last-child {
+#bubdoqtrve .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#iospaqzgrl .gt_column_spanner {
+#bubdoqtrve .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1327,11 +1364,11 @@ ul.task-list li input[type="checkbox"] {
   width: 100%;
 }
 
-#iospaqzgrl .gt_spanner_row {
+#bubdoqtrve .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#iospaqzgrl .gt_group_heading {
+#bubdoqtrve .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1357,7 +1394,7 @@ ul.task-list li input[type="checkbox"] {
   text-align: left;
 }
 
-#iospaqzgrl .gt_empty_group_heading {
+#bubdoqtrve .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1372,15 +1409,15 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 
-#iospaqzgrl .gt_from_md > :first-child {
+#bubdoqtrve .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#iospaqzgrl .gt_from_md > :last-child {
+#bubdoqtrve .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#iospaqzgrl .gt_row {
+#bubdoqtrve .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1399,7 +1436,7 @@ ul.task-list li input[type="checkbox"] {
   overflow-x: hidden;
 }
 
-#iospaqzgrl .gt_stub {
+#bubdoqtrve .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1412,7 +1449,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#iospaqzgrl .gt_stub_row_group {
+#bubdoqtrve .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1426,15 +1463,15 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: top;
 }
 
-#iospaqzgrl .gt_row_group_first td {
+#bubdoqtrve .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#iospaqzgrl .gt_row_group_first th {
+#bubdoqtrve .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#iospaqzgrl .gt_summary_row {
+#bubdoqtrve .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1444,16 +1481,16 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#iospaqzgrl .gt_first_summary_row {
+#bubdoqtrve .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#iospaqzgrl .gt_first_summary_row.thick {
+#bubdoqtrve .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#iospaqzgrl .gt_last_summary_row {
+#bubdoqtrve .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1463,7 +1500,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#iospaqzgrl .gt_grand_summary_row {
+#bubdoqtrve .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1473,7 +1510,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#iospaqzgrl .gt_first_grand_summary_row {
+#bubdoqtrve .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1483,7 +1520,7 @@ ul.task-list li input[type="checkbox"] {
   border-top-color: #D3D3D3;
 }
 
-#iospaqzgrl .gt_last_grand_summary_row_top {
+#bubdoqtrve .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1493,11 +1530,11 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#iospaqzgrl .gt_striped {
+#bubdoqtrve .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#iospaqzgrl .gt_table_body {
+#bubdoqtrve .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1506,7 +1543,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#iospaqzgrl .gt_footnotes {
+#bubdoqtrve .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1520,7 +1557,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#iospaqzgrl .gt_footnote {
+#bubdoqtrve .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1529,7 +1566,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#iospaqzgrl .gt_sourcenotes {
+#bubdoqtrve .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1543,7 +1580,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#iospaqzgrl .gt_sourcenote {
+#bubdoqtrve .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1551,80 +1588,86 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#iospaqzgrl .gt_left {
+#bubdoqtrve .gt_left {
   text-align: left;
 }
 
-#iospaqzgrl .gt_center {
+#bubdoqtrve .gt_center {
   text-align: center;
 }
 
-#iospaqzgrl .gt_right {
+#bubdoqtrve .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#iospaqzgrl .gt_font_normal {
+#bubdoqtrve .gt_font_normal {
   font-weight: normal;
 }
 
-#iospaqzgrl .gt_font_bold {
+#bubdoqtrve .gt_font_bold {
   font-weight: bold;
 }
 
-#iospaqzgrl .gt_font_italic {
+#bubdoqtrve .gt_font_italic {
   font-style: italic;
 }
 
-#iospaqzgrl .gt_super {
+#bubdoqtrve .gt_super {
   font-size: 65%;
 }
 
-#iospaqzgrl .gt_footnote_marks {
+#bubdoqtrve .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#iospaqzgrl .gt_asterisk {
+#bubdoqtrve .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#iospaqzgrl .gt_indent_1 {
+#bubdoqtrve .gt_indent_1 {
   text-indent: 5px;
 }
 
-#iospaqzgrl .gt_indent_2 {
+#bubdoqtrve .gt_indent_2 {
   text-indent: 10px;
 }
 
-#iospaqzgrl .gt_indent_3 {
+#bubdoqtrve .gt_indent_3 {
   text-indent: 15px;
 }
 
-#iospaqzgrl .gt_indent_4 {
+#bubdoqtrve .gt_indent_4 {
   text-indent: 20px;
 }
 
-#iospaqzgrl .gt_indent_5 {
+#bubdoqtrve .gt_indent_5 {
   text-indent: 25px;
 }
 
-#iospaqzgrl .katex-display {
+#bubdoqtrve .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#iospaqzgrl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#bubdoqtrve div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
 
 <table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
+<tr class="gt_heading header">
+<td colspan="4" class="gt_heading gt_title gt_font_normal">Business Themes by Deal Outcome</td>
+</tr>
+<tr class="gt_heading even">
+<td colspan="4" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">Mentions per 100 words</td>
+</tr>
 <tr class="gt_col_headings header">
-<th id="deal" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Deal Outcome</th>
+<th id="deal" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Deal Outcome</th>
 <th id="financial" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Financial</th>
 <th id="innovation" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Innovation</th>
 <th id="customer_problem" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Customer/Problem</th>
@@ -1632,16 +1675,16 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_center" headers="deal">FALSE</td>
-<td class="gt_row gt_right" headers="financial">0.142358</td>
-<td class="gt_row gt_right" headers="innovation">0.2200078</td>
-<td class="gt_row gt_right" headers="customer_problem">0.2847159</td>
+<td class="gt_row gt_left" headers="deal">No Deal</td>
+<td class="gt_row gt_right" headers="financial">0.142</td>
+<td class="gt_row gt_right" headers="innovation">0.220</td>
+<td class="gt_row gt_right" headers="customer_problem">0.285</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_center" headers="deal">TRUE</td>
-<td class="gt_row gt_right" headers="financial">0.125012</td>
-<td class="gt_row gt_right" headers="innovation">0.2307914</td>
-<td class="gt_row gt_right" headers="customer_problem">0.2211751</td>
+<td class="gt_row gt_left" headers="deal">Deal</td>
+<td class="gt_row gt_right" headers="financial">0.125</td>
+<td class="gt_row gt_right" headers="innovation">0.231</td>
+<td class="gt_row gt_right" headers="customer_problem">0.221</td>
 </tr>
 </tbody>
 </table>
@@ -1653,12 +1696,12 @@ ul.task-list li input[type="checkbox"] {
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="text-analysis_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" alt="Grouped bar chart comparing three business themes in Shark Tank pitch descriptions. The horizontal axis shows Customer/Problem, Financial, and Innovation. The vertical axis shows mentions per 100 words. Gold bars represent no-deal pitches, and navy bars represent deal pitches. Customer/Problem language is more common in no-deal descriptions, financial language is slightly more common in no-deal descriptions, and innovation language appears at similar rates in both groups." width="672"></p>
+<p><img src="text-analysis_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" alt="Bar chart comparing three business themes in Shark Tank pitch descriptions. The horizontal axis shows Customer/Problem, Financial, and Innovation. The vertical axis shows mentions per 100 words. Gold bars represent no-deal pitches, and navy bars represent deal pitches. Customer/Problem language is more common in no-deal descriptions, financial language is slightly more common in no-deal descriptions, and innovation language appears at similar rates in both groups." width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>After accounting for description length, the results show some differences between deal and no-deal pitches. No-deal pitches had more customer/problem mentions per 100 words (0.285 versus 0.221) and slightly more financial mentions (0.142 versus 0.125). In contrast, deal pitches had slightly more innovation mentions (0.231 versus 0.220). This suggests that no-deal descriptions contained more language related to customer needs and financial performance, while innovation-related language appeared at similar rates in both groups. After accounting for description length, innovation-related words appeared at similar rates in deal and no-deal descriptions. This suggests that part of the original difference reflected longer deal descriptions rather than a strong difference in innovation language. Overall, the rates of these selected words were low, so the findings should be interpreted with caution. These patterns describe associations in written descriptions, not what caused investors to make deals.</p>
+<p>After accounting for description length, the results show some differences between deal and no-deal pitches. No-deal pitches had more customer/problem mentions per 100 words (0.285 versus 0.221) and slightly more financial mentions (0.142 versus 0.125). In contrast, deal pitches had slightly more innovation mentions (0.231 versus 0.220). This suggests that no-deal descriptions contained more language related to customer needs and financial performance, while innovation-related language appeared at similar rates in both groups. Overall, the rates of these selected words were low, so the findings should be interpreted with caution. These patterns describe associations in written descriptions, not what caused investors to make deals.</p>
 </section>
 <section id="sentiment-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="sentiment-analysis">Sentiment Analysis</h2>
@@ -1666,23 +1709,23 @@ ul.task-list li input[type="checkbox"] {
 <p>The previous analysis showed that innovation-related language appeared at similar rates in deal and no-deal descriptions after accounting for description length. However, this does not tell us whether the overall tone differs. To explore this, I used Bing sentiment analysis with <strong><code>get_sentiments("bing")</code></strong> which classifies individual words as positive or negative. I then compared the proportion of positive and negative sentiment words between the two groups.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="bxtmlpxwcu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#bxtmlpxwcu table {
+<div id="jmqeamyfcu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#jmqeamyfcu table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#bxtmlpxwcu thead, #bxtmlpxwcu tbody, #bxtmlpxwcu tfoot, #bxtmlpxwcu tr, #bxtmlpxwcu td, #bxtmlpxwcu th {
+#jmqeamyfcu thead, #jmqeamyfcu tbody, #jmqeamyfcu tfoot, #jmqeamyfcu tr, #jmqeamyfcu td, #jmqeamyfcu th {
   border-style: none;
 }
 
-#bxtmlpxwcu p {
+#jmqeamyfcu p {
   margin: 0;
   padding: 0;
 }
 
-#bxtmlpxwcu .gt_table {
+#jmqeamyfcu .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1708,12 +1751,12 @@ ul.task-list li input[type="checkbox"] {
   border-left-color: #D3D3D3;
 }
 
-#bxtmlpxwcu .gt_caption {
+#jmqeamyfcu .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#bxtmlpxwcu .gt_title {
+#jmqeamyfcu .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1725,7 +1768,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-width: 0;
 }
 
-#bxtmlpxwcu .gt_subtitle {
+#jmqeamyfcu .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1737,7 +1780,7 @@ ul.task-list li input[type="checkbox"] {
   border-top-width: 0;
 }
 
-#bxtmlpxwcu .gt_heading {
+#jmqeamyfcu .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1749,13 +1792,13 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#bxtmlpxwcu .gt_bottom_border {
+#jmqeamyfcu .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#bxtmlpxwcu .gt_col_headings {
+#jmqeamyfcu .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1770,7 +1813,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#bxtmlpxwcu .gt_col_heading {
+#jmqeamyfcu .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1790,7 +1833,7 @@ ul.task-list li input[type="checkbox"] {
   overflow-x: hidden;
 }
 
-#bxtmlpxwcu .gt_column_spanner_outer {
+#jmqeamyfcu .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1802,15 +1845,15 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 4px;
 }
 
-#bxtmlpxwcu .gt_column_spanner_outer:first-child {
+#jmqeamyfcu .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#bxtmlpxwcu .gt_column_spanner_outer:last-child {
+#jmqeamyfcu .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#bxtmlpxwcu .gt_column_spanner {
+#jmqeamyfcu .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1822,11 +1865,11 @@ ul.task-list li input[type="checkbox"] {
   width: 100%;
 }
 
-#bxtmlpxwcu .gt_spanner_row {
+#jmqeamyfcu .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#bxtmlpxwcu .gt_group_heading {
+#jmqeamyfcu .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1852,7 +1895,7 @@ ul.task-list li input[type="checkbox"] {
   text-align: left;
 }
 
-#bxtmlpxwcu .gt_empty_group_heading {
+#jmqeamyfcu .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1867,15 +1910,15 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 
-#bxtmlpxwcu .gt_from_md > :first-child {
+#jmqeamyfcu .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#bxtmlpxwcu .gt_from_md > :last-child {
+#jmqeamyfcu .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#bxtmlpxwcu .gt_row {
+#jmqeamyfcu .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1894,7 +1937,7 @@ ul.task-list li input[type="checkbox"] {
   overflow-x: hidden;
 }
 
-#bxtmlpxwcu .gt_stub {
+#jmqeamyfcu .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1907,7 +1950,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#bxtmlpxwcu .gt_stub_row_group {
+#jmqeamyfcu .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1921,15 +1964,15 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: top;
 }
 
-#bxtmlpxwcu .gt_row_group_first td {
+#jmqeamyfcu .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#bxtmlpxwcu .gt_row_group_first th {
+#jmqeamyfcu .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#bxtmlpxwcu .gt_summary_row {
+#jmqeamyfcu .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1939,16 +1982,16 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#bxtmlpxwcu .gt_first_summary_row {
+#jmqeamyfcu .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#bxtmlpxwcu .gt_first_summary_row.thick {
+#jmqeamyfcu .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#bxtmlpxwcu .gt_last_summary_row {
+#jmqeamyfcu .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1958,7 +2001,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#bxtmlpxwcu .gt_grand_summary_row {
+#jmqeamyfcu .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1968,7 +2011,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#bxtmlpxwcu .gt_first_grand_summary_row {
+#jmqeamyfcu .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1978,7 +2021,7 @@ ul.task-list li input[type="checkbox"] {
   border-top-color: #D3D3D3;
 }
 
-#bxtmlpxwcu .gt_last_grand_summary_row_top {
+#jmqeamyfcu .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1988,11 +2031,11 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#bxtmlpxwcu .gt_striped {
+#jmqeamyfcu .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#bxtmlpxwcu .gt_table_body {
+#jmqeamyfcu .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2001,7 +2044,7 @@ ul.task-list li input[type="checkbox"] {
   border-bottom-color: #D3D3D3;
 }
 
-#bxtmlpxwcu .gt_footnotes {
+#jmqeamyfcu .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2015,7 +2058,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#bxtmlpxwcu .gt_footnote {
+#jmqeamyfcu .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2024,7 +2067,7 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#bxtmlpxwcu .gt_sourcenotes {
+#jmqeamyfcu .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2038,7 +2081,7 @@ ul.task-list li input[type="checkbox"] {
   border-right-color: #D3D3D3;
 }
 
-#bxtmlpxwcu .gt_sourcenote {
+#jmqeamyfcu .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2046,72 +2089,72 @@ ul.task-list li input[type="checkbox"] {
   padding-right: 5px;
 }
 
-#bxtmlpxwcu .gt_left {
+#jmqeamyfcu .gt_left {
   text-align: left;
 }
 
-#bxtmlpxwcu .gt_center {
+#jmqeamyfcu .gt_center {
   text-align: center;
 }
 
-#bxtmlpxwcu .gt_right {
+#jmqeamyfcu .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#bxtmlpxwcu .gt_font_normal {
+#jmqeamyfcu .gt_font_normal {
   font-weight: normal;
 }
 
-#bxtmlpxwcu .gt_font_bold {
+#jmqeamyfcu .gt_font_bold {
   font-weight: bold;
 }
 
-#bxtmlpxwcu .gt_font_italic {
+#jmqeamyfcu .gt_font_italic {
   font-style: italic;
 }
 
-#bxtmlpxwcu .gt_super {
+#jmqeamyfcu .gt_super {
   font-size: 65%;
 }
 
-#bxtmlpxwcu .gt_footnote_marks {
+#jmqeamyfcu .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#bxtmlpxwcu .gt_asterisk {
+#jmqeamyfcu .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#bxtmlpxwcu .gt_indent_1 {
+#jmqeamyfcu .gt_indent_1 {
   text-indent: 5px;
 }
 
-#bxtmlpxwcu .gt_indent_2 {
+#jmqeamyfcu .gt_indent_2 {
   text-indent: 10px;
 }
 
-#bxtmlpxwcu .gt_indent_3 {
+#jmqeamyfcu .gt_indent_3 {
   text-indent: 15px;
 }
 
-#bxtmlpxwcu .gt_indent_4 {
+#jmqeamyfcu .gt_indent_4 {
   text-indent: 20px;
 }
 
-#bxtmlpxwcu .gt_indent_5 {
+#jmqeamyfcu .gt_indent_5 {
   text-indent: 25px;
 }
 
-#bxtmlpxwcu .katex-display {
+#jmqeamyfcu .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#bxtmlpxwcu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#jmqeamyfcu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2119,34 +2162,19 @@ ul.task-list li input[type="checkbox"] {
 <table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
 <tr class="gt_col_headings header">
-<th id="deal" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Deal Outcome</th>
-<th id="sentiment" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Sentiment</th>
-<th id="n" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Word Count</th>
-<th id="percent" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Percentage</th>
+<th id="deal" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Deal Outcome</th>
+<th id="n" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Positive Word Count</th>
+<th id="percent" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #142C46; color: #FFFFFF" scope="col">Positive Sentiment (%)</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_center" headers="deal">FALSE</td>
-<td class="gt_row gt_left" headers="sentiment">negative</td>
-<td class="gt_row gt_right" headers="n">133</td>
-<td class="gt_row gt_right" headers="percent">27.7</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_center" headers="deal">FALSE</td>
-<td class="gt_row gt_left" headers="sentiment">positive</td>
+<td class="gt_row gt_left" headers="deal">No Deal</td>
 <td class="gt_row gt_right" headers="n">347</td>
 <td class="gt_row gt_right" headers="percent">72.3</td>
 </tr>
-<tr class="odd">
-<td class="gt_row gt_center" headers="deal">TRUE</td>
-<td class="gt_row gt_left" headers="sentiment">negative</td>
-<td class="gt_row gt_right" headers="n">170</td>
-<td class="gt_row gt_right" headers="percent">23.3</td>
-</tr>
 <tr class="even">
-<td class="gt_row gt_center" headers="deal">TRUE</td>
-<td class="gt_row gt_left" headers="sentiment">positive</td>
+<td class="gt_row gt_left" headers="deal">Deal</td>
 <td class="gt_row gt_right" headers="n">560</td>
 <td class="gt_row gt_right" headers="percent">76.7</td>
 </tr>
@@ -2160,17 +2188,17 @@ ul.task-list li input[type="checkbox"] {
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="text-analysis_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" alt="Grouped bar chart comparing positive and negative sentiment words in deal and no-deal pitch descriptions. The x-axis shows positive and negative sentiment, and the y-axis shows percentages ranging from 0 to 80%. Positive words account for about 76% of sentiment words in deal pitches and 72% in no-deal pitches, while negative words account for 24% and 28%, respectively." width="672"></p>
+<p><img src="text-analysis_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" alt="Grouped bar chart comparing positive sentiment words in deal and no-deal pitch descriptions. The x-axis shows No Deal and Deal, and the y-axis shows positive sentiment percentages. Deal descriptions have a slightly higher percentage of positive sentiment words (76.7%) than no-deal descriptions (72.3%)." width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>The sentiment analysis shows that both deal and no-deal pitch descriptions contain more positive than negative sentiment words. Among words classified by the Bing lexicon, about 76% were positive in deal pitches, compared with 72% in no-deal pitches. Negative sentiment words accounted for approximately 24% of sentiment words in deal pitches and 28% in no-deal pitches. Although deal pitches had a slightly higher percentage of positive words, the difference was only about four percentage points. This suggests that sentiment does not clearly separate the two groups. Also, since the Bing lexicon classifies individual words without considering their context, these results may not fully capture the tone of each description.</p>
+<p>The sentiment analysis shows that both deal and no-deal pitch descriptions contain more positive than negative sentiment words. Among words classified by the Bing lexicon, about 76.7% were positive in deal pitches, compared with 72.3% in no-deal pitches. Negative sentiment words accounted for approximately 23.3% of sentiment words in deal pitches and 27.7% in no-deal pitches. Although deal pitches had a slightly higher percentage of positive words, the difference was only about four percentage points. This suggests that sentiment does not clearly separate the two groups. Also, since the Bing lexicon classifies individual words without considering their context, these results may not fully capture the tone of each description.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="text-analysis_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" alt="Heatmap showing common positive and negative words in deal and no-deal pitch descriptions. The x-axis shows deal outcome, and the y-axis lists 15 words in each sentiment category. Colors represent word counts from 0 to about 32, with darker blue indicating higher counts. Positive words such as 'like,' 'free,' and 'easy' appear more often in deal descriptions, while some negative words, including 'shark' and 'tank,' may reflect context rather than negative sentiment." width="672"></p>
+<p><img src="text-analysis_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" alt="Heatmap showing common positive and negative words in deal and no-deal pitch descriptions. The x-axis shows deal outcome, and the y-axis lists 15 words in each sentiment category. Colors represent word counts from 0 to about 32, with darker blue indicating higher counts. Positive words such as 'like,' 'free,' and 'easy' appear more often in deal descriptions, while some negative words, including 'shark' and 'tank,' may reflect context rather than negative sentiment." width="672"></p>
 </figure>
 </div>
 </div>
@@ -2181,14 +2209,16 @@ ul.task-list li input[type="checkbox"] {
 <section id="discussion" class="level1">
 <h1>Discussion</h1>
 <p>Overall, the analysis shows that deal and no-deal Shark Tank pitch descriptions share many common words, but differ in some interesting ways. Pitches that received deals had longer descriptions on average, and longer descriptions were associated with higher deal rates. Among descriptions containing 30 or more words, 61% received a deal, compared with 44% of shorter descriptions. This was one of the largest differences observed in the analysis.</p>
+<p>The TF-IDF and bigram analyses revealed that many distinctive words and common phrases were related to specific products or brand names rather than broader business strategies. This suggests that some differences in vocabulary may reflect the types of products being described rather than factors associated with investment decisions.</p>
 <p>When examining the language itself, I found that the differences between the two groups were relatively small after accounting for description length. No-deal pitches contained more customer/problem and financial words per 100 words, while innovation-related language appeared at similar rates in both groups. Deal descriptions also contained a slightly higher proportion of positive sentiment words. These findings suggest that the two groups differ somewhat in their language, but neither the selected business themes nor sentiment clearly separates deal and no-deal descriptions.</p>
-<p>One important limitation is that the dataset contains written pitch descriptions rather than full transcripts. Therefore, the findings may reflect how businesses were summarized rather than the exact language entrepreneurs used. Additionally, the theme analysis relies on selected keywords, and the Bing sentiment lexicon does not account for the context in which words are used. These results also show associations rather than cause and effect.</p>
+<p>One important limitation is that the dataset contains written pitch descriptions rather than full transcripts. Therefore, the findings may reflect how businesses were summarized rather than the exact language entrepreneurs used. Additionally, the theme analysis relies on selected keywords, and the Bing sentiment lexicon does not account for the context in which words are used. These results also show associations rather than cause and effect. Additionally, TF-IDF highlights words exclusive to each group in this analysis, while bigram counts may be influenced by differences in description length.</p>
 <p>Overall, the clearest difference was in description length, while differences in vocabulary, business themes, and sentiment were less pronounced. Although these patterns provide insight into how deal and no-deal businesses are described, they do not establish what causes investors to make deals.</p>
 </section>
 <section id="data-and-code" class="level1">
 <h1>Data and Code</h1>
 <ul>
 <li><a href="https://github.com/shoaib555/Pitch-Analysis-of-Shark-Tank-contestants/blob/main/Dataset.csv">Original Shark Tank Dataset</a></li>
+<li><a href="https://github.com/khushiigupta46-pixel/khushiigupta46-pixel.github.io/blob/main/text-analysis.qmd">R Code and Analysis</a></li>
 </ul>
 
 

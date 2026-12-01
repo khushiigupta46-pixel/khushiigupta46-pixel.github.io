@@ -15,24 +15,23 @@ execute:
 
 # 1. Introduction
 
-International trade is closely linked to regional differences in natural resource endownments such as industrial capacity, infrastructure, and access to global markets. Within United States, different states have different commodities that they export ranging from energy and agriculture to advance manufacturing and technology.
+International trade is closely linked to regional differences in natural resource endowments such as industrial capacity, infrastructure, and access to global markets. Within United States, different states have different commodities that they export ranging from energy and agriculture to advance manufacturing and technology.
 
 From an economic perspective, these differences are important because the composition of a state's exports can indicate its industrial specialization and potential exposure to changes in global demand, trade policies, and commodity prices.
 
 As an international student from India, I am particularly interested in understanding how the U.S. trade system operates, while building on my understanding on trading policies. Using 2025 merchandise export data from the U.S. Census Bureau's USA trade online database classified by the North American Industry Classification System(NAICS), I aim to examine the following question.
 
-- How are mechanize export values distributed geographically across U.S. states?
-- Which commodity categories dominate state-level export and do they exhibit regional pattern?
-- to what extend are state-level exports concentrated within a single commodity category.
+- How are merchandise export values distributed geographically across U.S. states?
+- Which commodity categories dominate state-level exports, and do they exhibit regional patterns?
 
 To explore these questions, I use static and interactive choropleth maps to investigate export patterns across the 48 contiguous U.S. states.
 
 # 2. Data Sources
 
-The analysis uses two datasets obtained from the U.S. Census Bureau's USA Trade Online database \[https://usatradeonline.census.gov/buildReport\]:
+The analysis uses two datasets obtained from the U.S. Census Bureau's [USA Trade Online](https://usatradeonline.census.gov/buildReport)
 
 - Commodity-level exports: Export values by state and NAICS commodity category, used to identify leading export commodities.
-- Total state exports: Aggregate merchandise export values by state, used to compare export volumes and measure commodity concentration.
+Total state exports: Aggregate merchandise export values by state, used to compare export values across states.
 
 Both datasets report 2025 annual export values in U.S. dollars, with World Total selected as the trading partner.
 
@@ -51,11 +50,9 @@ library(tidyverse)
 library(maps)
 library(sf)
 library(leaflet)
-library(viridis)
-library(scales)
 library(htmltools)
 library(gt)
-library(RColorBrewer)
+library(glue)
 ```
 
 ```{r}
@@ -253,6 +250,22 @@ states_interactive <- states_interactive |>
   mutate(Exports_billions = Total_exports / 1e9)
 ```
 
+```{r}
+#| include: false
+
+# Check that both datasets contain 48 states
+n_distinct(states_static$state_key)
+n_distinct(states_interactive$state_key)
+
+# Check for missing values after merging
+sum(is.na(states_static$Total_exports))
+sum(is.na(states_static$Leading_commodity))
+
+sum(is.na(states_interactive$Total_exports))
+sum(is.na(states_interactive$Leading_commodity))
+```
+
+
 # 4. Total Merchandise Exports by State
 
 This section explores how merchandise export values vary across the 48 contiguous U.S. states in 2025.
@@ -266,13 +279,14 @@ states_static |>
   ggplot(aes(x = long, y = lat, group = group)) +
   geom_polygon(
     aes(fill = Exports_billions),
-    color = "lightblue"
-  ) +
+    color = "lightblue") +
+  coord_map() +
   theme_void() +
   labs(
     title = "Total Merchandise Exports by State (2025)",
-    fill = "Exports ($ billions)"
-  )
+    fill = "Exports ($ billions)",
+    caption = "Source: U.S. Census Bureau, USA Trade Online
+    (2025)")
 ```
 
 
@@ -306,10 +320,19 @@ While the static map highlights the overall geographical distribution of exports
 
 ```{r}
 # Create a continuous color palette
+
+states_interactive <- states_interactive |>
+  mutate(labels = glue("<strong>{name}</strong><br/>
+    Total exports: ${round(Exports_billions, 2)} billion<br/>
+    Leading commodity: {Leading_commodity}"))
+
+
+
+labels <- lapply(states_interactive$labels, HTML)
 pal_numeric <- colorNumeric(
-  palette = c("#132B43", "#56B1F7"),
-  domain = states_interactive$Exports_billions
-)
+  palette = c("darkblue", "pink"),
+  domain = states_interactive$Exports_billions)
+
 
 # Create an interactive map of total exports
 leaflet(states_interactive) |>
@@ -319,21 +342,18 @@ leaflet(states_interactive) |>
     fillColor = ~pal_numeric(Exports_billions),
     color = "lightblue",
     weight = 1,
-    fillOpacity = 0.8,
-    label = ~paste0(
-      name, ": $",
-      round(Exports_billions, 2),
-      " billion | Leading commodity: ",
-      Leading_commodity
-    )
+    fillOpacity = 1,
+    label = labels,
+    popup = labels
   ) |>
   addLegend(
     pal = pal_numeric,
     values = ~Exports_billions,
     title = "Exports ($ billions)",
-    position = "bottomright"
-  )
+    position = "bottomright")
 ```
+
+*Source: U.S. Census Bureau, USA Trade Online (2025)*
 
 # 5. Leading Export Commodities by State
 
@@ -363,46 +383,61 @@ states_interactive |>
 commodity_colors <- c(
   "Transportation Equipment" = "lightblue",
   "Chemicals" = "#E41A1C",
-  "Computer & Electronic Products" = "#4DAF4A",
-  "Food & Kindred Products" = "#FF7F00",
-  "Oil & Gas" = "#984EA3",
-  "Petroleum & Coal Products" = "#A65628",
-  "Primary Metal Mfg" = "#F781BF",
-  "Machinery, Except Electrical" = "#999999"
-)
+  "Computer & Electronic Products" = "darkgreen",
+  "Food & Kindred Products" = "orange",
+  "Oil & Gas" = "purple",
+  "Petroleum & Coal Products" = "brown",
+  "Primary Metal Mfg" = "pink",
+  "Machinery, Except Electrical" = "grey")
 ```
+
+```{r}
+#| include: false
+
+# Check commodity categories
+unique(states_interactive$Leading_commodity)
+
+# Check assigned color categories
+names(commodity_colors)
+```
+
 
 ```{r}
 states_static |>
   ggplot(aes(x = long, y = lat, group = group)) +
-  geom_polygon(
-    aes(fill = Leading_commodity),
-    color = "white"
-  ) +
+  geom_polygon(aes(fill = Leading_commodity),color = "white") +
   scale_fill_manual(values = commodity_colors) +
-  theme_void() +
+  coord_map() +
+theme_void() +
   labs(
     title = "Leading Export Commodities by State (2025)",
     fill = "Leading Commodity", 
-    caption = "Source: U.S. Census Bureau, USA Trade Online (2025)"
-  )
+    caption = "Source: U.S. Census Bureau, USA Trade Online (2025)")
 ```
 
 Transportation Equipment was the leading export commodity in 16 states, followed by Chemicals in 12 states and Computer & Electronic Products in eight states.
 
 The map shows some interesting regional patterns. Transportation Equipment is common across the Midwest and Southeast, while Computer & Electronic Products lead in several western states. Food & Kindred Products are more common in the central United States, and Oil & Gas is the leading export category in Texas and Louisiana.
 
-These patterns shows that states specialize in different exports based on their industries, agricultural activity, and natural resources.
+These regional patterns may reflect differences in industrial activity, agriculture, and natural resources across states.
 
 ## 5.2 Interactive Categorical Choropleth Map
 
 ```{r}
+
+states_interactive <- states_interactive |>
+  mutate(labels = glue(
+    "<strong>{name}</strong><br/>
+    Leading commodity: {Leading_commodity}<br/>
+    Commodity exports: ${round(Leading_export_value / 1e9, 2)} billion<br/>
+    Total exports: ${round(Exports_billions, 2)} billion"))
+
+labels <- lapply(states_interactive$labels, HTML)
 # Create a categorical color palette
 pal_category <- colorFactor(
   palette = unname(commodity_colors),
   domain = states_interactive$Leading_commodity,
-  levels = names(commodity_colors)
-)
+  levels = names(commodity_colors))
 
 # Interactive map of leading export commodities
 leaflet(states_interactive) |>
@@ -412,33 +447,25 @@ leaflet(states_interactive) |>
     fillColor = ~pal_category(Leading_commodity),
     color = "white",
     weight = 1,
-    fillOpacity = 0.8,
-    label = ~paste0(
-      name, ": ",
-      Leading_commodity,
-      " | Commodity exports: $",
-      round(Leading_export_value / 1e9, 2),
-      " billion | Total exports: $",
-      round(Exports_billions, 2),
-      " billion"
-    )
-  ) |>
+    fillOpacity = 1,
+    label = labels,
+popup = labels)|>
   addLegend(
     pal = pal_category,
     values = ~Leading_commodity,
     title = "Leading Commodity",
-    position = "bottomright"
-  )
+    position = "bottomright")
 ```
+
+*Source: U.S. Census Bureau, USA Trade Online (2025)*
 
 # 6. Discussion
 
-In this project i wanted to understand how individual states contributed to U.S. merchandise exports and how their export patterns differ across regions. 
-The analysis shows that merchandise exports are unevenly distributed across the united states.I found that Texas, California and New York have the highest export values, while South Dakota has the lowest export value. 
+In this project i wanted to understand how individual states contributed to U.S. merchandise exports and how their export patterns differ across regions. The analysis shows that merchandise exports are unevenly distributed across the united states.I found that Texas, California and New York have the highest export values, while South Dakota has the lowest export value. 
 
 I also found interest that the regional differences in export specialization, for example transportation equipment was the leading export category in 16 states, making in the most common leading commodity across the contiguous United States. While western states, showed a presence of electronic exports, and several central states showed specialized in food products. Texas and Louisiana stood out for their Oil and Gas exports. 
 
-When I look at it from an economic perspective, these findings represent how differences in industrial activity, agriculture, and natural resources may shape regional export patterns. This also suggest that looking at national export figures alone can overlook important differences between individual states.
+When I look at it from an economic perspective, these findings may also suggest how differences in industrial activity, agriculture, and natural resources may shape regional export patterns. This also suggest that looking at national export figures alone can overlook important differences between individual states.
 
 # 7. Limitations
 
@@ -448,3 +475,20 @@ When I look at it from an economic perspective, these findings represent how dif
 - Total export values are not adjusted for state population or economic size, limiting direct comparisons between states.
 - Only the leading export commodity is considered for each state, which does not fully capture the diversity of its exports.
 - The analysis focuses on merchandise exports and does not include service exports.
+
+
+# 8. Data and Code
+
+- [U.S. Census Bureau - USA Trade Online](https://usatradeonline.census.gov/buildReport)
+- [R Code and Analysis](https://github.com/khushiigupta46-pixel/khushiigupta46-pixel.github.io/blob/main/choropleth-maps.qmd)
+
+
+
+
+
+
+
+
+
+
+

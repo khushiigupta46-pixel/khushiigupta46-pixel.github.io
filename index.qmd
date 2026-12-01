@@ -7,7 +7,7 @@ page-layout: full
 about:
   template: trestles
   image-shape: rectangle
-  image-width: 18em
+  image-width: 17em
   links:
     - text: LinkedIn
       href: https://www.linkedin.com/in/khushikumari46/
@@ -19,16 +19,10 @@ about:
       href: mailto:kumari1@stolaf.edu
 ---
 
-I am a junior at St. Olaf College pursuing a double 
-major in Quantitative Economics and Statistics and 
-Data Science, with an emphasis in Finance.
 
-I am interested in financial markets, investment 
-analysis, and using data to better understand 
-economic and business decisions. Through my coursework 
-and internship experiences, I have developed an 
-interest in financial modeling and real estate investments.
+I am a junior at St. Olaf College pursuing a double major in Quantitative Economics (Finance emphasis) and Statistics and Data Science.
 
+I am interested in financial markets, investment analysis, and using data to better understand economic and business decisions. Through my coursework and internship experiences, I have developed an interest in financial modeling and real estate investments.
 
 ## Education
 
@@ -40,11 +34,9 @@ interest in financial modeling and real estate investments.
 
 ## Areas of Interest
 
-- Finance and Investment Analysis
-- Financial Modeling and Valuation
-- Real Estate Investments
-- Economic Research
-- Data Analytics and Visualization
+- **Finance:** investment analysis, financial modeling, and valuation
+- **Real Estate:** real estate investments and development finance
+- **Research and Data:** economic research, analytics, and visualization
 
 ## Selected Projects
 
@@ -54,10 +46,8 @@ An analysis of entrepreneurial pitches and investment outcomes.
 
 **[What Does America Sell to the World?](choropleth-maps.qmd)**
 
-An analysis of U.S. merchandise exports and regional 
-export specialization using static and interactive maps.
+An analysis of U.S. merchandise exports and regional export specialization using static and interactive maps.
 
 ## Beyond Academics
 
-Outside of academics, I enjoy meeting new people, 
-exploring new places, and learning about different cultures.
+Outside of academics, I enjoy meeting new people, exploring new places, and learning about different cultures.
