@@ -22,7 +22,7 @@ about:
 
 I am a junior at St. Olaf College pursuing a double major in Quantitative Economics (Finance emphasis) and Statistics and Data Science.
 
-I am interested in financial markets, investment analysis, and using data to better understand economic and business decisions. Through my coursework and internship experiences, I have developed an interest in financial modeling and real estate investments.
+I am interested in business and financial markets. I have previously interned in affordable housing real estate at Volker Development Inc. and worked as a financial analyst at a nonprofit organization. I enjoy learning new things and solving complex problems.
 
 ## Education
 
@@ -34,9 +34,9 @@ I am interested in financial markets, investment analysis, and using data to bet
 
 ## Areas of Interest
 
-- **Finance:** investment analysis, financial modeling, and valuation
-- **Real Estate:** real estate investments and development finance
-- **Research and Data:** economic research, analytics, and visualization
+- **Finance:** Investment analysis, private equity, business and financial modeling
+- **Real Estate:** Real estate investments and development
+- **Research and Data:** Economic and financial research
 
 ## Selected Projects
 
